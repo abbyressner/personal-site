@@ -1,6 +1,7 @@
 import Link from "next/link";
 import CursorGlow from "./CursorGlow";
 import Disclosure from "./Disclosure";
+import { FractalTerminalButton } from "./fractal/FractalTerminal";
 import ScrollForward from "./ScrollForward";
 import Term from "./Term";
 import TechIcons from "./TechIcons";
@@ -121,6 +122,15 @@ export default function Home() {
                 </div>
                 <p>an iOS app for tracking, managing, and refilling medications and supplements, with a customizable interface backed by the NIH&apos;s dietary supplement label and prescription drug databases.</p>
                 <a className="card-link" href="https://github.com/abbyressner/refillr" target="_blank" rel="noopener noreferrer">view on GitHub →</a>
+              </article>
+              <article className="card" tabIndex={0}>
+                <div className="card-top">
+                  <h3>fractal-stack</h3>
+                  <TechIcons techs={["C", "CUDA"]} />
+                </div>
+                <p>a GPU-accelerated fractal flame generator in C and CUDA. each layer is a chaos-game orbit of weighted affine transforms (linear, sinusoidal, spherical, swirl), traced on the GPU into hit-count histograms, then log-density colorized and stacked into one image. comes with a terminal UI for building configs.</p>
+                <FractalTerminalButton />
+                <a className="card-link" href="https://github.com/zbschwab/fractal-stack" target="_blank" rel="noopener noreferrer">view on GitHub →</a>
               </article>
               <article className="card" tabIndex={0}>
                 <div className="card-top">
