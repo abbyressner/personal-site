@@ -8,7 +8,7 @@ import { createPortal } from "react-dom";
  * the opener (returnFocus, or whatever was focused) on close; Tab is kept inside while it's up. Sets data-modal-open on <html>
  * so ScrollForward stops driving the column behind it.
  */
-export default function Modal({ title, onClose, returnFocus, children }: { title: string; onClose: () => void; returnFocus?: RefObject<HTMLElement | null>; children: ReactNode }) {
+export default function Modal({ title, onClose, returnFocus, className, children }: { title: string; onClose: () => void; returnFocus?: RefObject<HTMLElement | null>; className?: string; children: ReactNode }) {
   const titleId = useId();
   const card = useRef<HTMLDivElement>(null);
   const closeBtn = useRef<HTMLButtonElement>(null);
@@ -39,7 +39,7 @@ export default function Modal({ title, onClose, returnFocus, children }: { title
     <div className="modal-backdrop" onClick={onClose}>
       <div
         ref={card}
-        className="modal"
+        className={className ? `modal ${className}` : "modal"}
         role="dialog"
         aria-modal="true"
         aria-labelledby={titleId}
